@@ -1,0 +1,18 @@
+{
+  "name": "tqdm-labs",
+  "version": "0.1.0",
+  "description": "Write, validate and preview TQDM Labs labs with your agent: the lab tools from tqctl mcp and the lab authoring skill.",
+  "author": {
+    "name": "Zeyad AbuLaban",
+    "url": "https://github.com/zAbuQasem"
+  },
+  "homepage": "https://docs.tqdm.sh",
+  "repository": "https://github.com/tqdm-labs/skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "tqdm",
+    "labs",
+    "training",
+    "mcp"
+  ]
+}

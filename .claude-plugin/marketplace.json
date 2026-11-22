@@ -1,0 +1,14 @@
+{
+  "name": "tqdm",
+  "owner": {
+    "name": "TQDM Labs"
+  },
+  "description": "The TQDM Labs lab authoring plugin.",
+  "plugins": [
+    {
+      "name": "tqdm-labs",
+      "source": "./",
+      "description": "Write, validate and preview TQDM Labs labs with your agent."
+    }
+  ]
+}

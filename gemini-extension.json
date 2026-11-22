@@ -1,0 +1,8 @@
+{
+  "name": "tqdm-labs",
+  "version": "0.1.0",
+  "contextFileName": "AGENTS.md",
+  "mcpServers": {
+    "tqdm": { "command": "tqctl", "args": ["mcp"] }
+  }
+}

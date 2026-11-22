@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "tqdm": { "command": "tqctl", "args": ["mcp"] }
+  }
+}
