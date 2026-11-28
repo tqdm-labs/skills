@@ -11,7 +11,7 @@ The grammar, every key, every limit and every refusal are in the `lab_reference`
 
 ## The loop
 
-1. `whoami`. If it fails, `tqctl` is missing, too old (needs v0.7.0+) or not signed in: tell the author to install it from https://docs.tqdm.sh/installation/ and run `tqctl auth login`. If `can_publish` is false, you can still write and validate, but preview and push need the platform operator's grant for their organisation.
+1. `whoami`. If it fails, `tqctl` is missing, too old (needs v0.10.0+) or not signed in: tell the author to install it from https://docs.tqdm.sh/installation/ and run `tqctl auth login`. If `can_publish` is false (their organisation's publishing is off, or they are on their own account), you can still write and validate, but preview and push are refused.
 2. `lab_reference`, once per conversation.
 3. Write the lab with `tqctl lab new <slug>` (through the author's shell) or by hand. Slugs are `tqdm-<title-in-kebab-case>` unless the author picks one.
 4. `lab_validate` until it answers `ok`. Fix the exact line the refusal names.
@@ -20,8 +20,8 @@ The grammar, every key, every limit and every refusal are in the `lab_reference`
    - `preview_check` before doing anything: it must **fail**. A check that passes at boot is broken.
    - `preview_exec` the solution, exactly as the lab tells the student, as the student would (`sudo` where the lab says so).
    - `preview_check` again: it must **pass**.
-7. `preview_open` if the author wants to try it, then `preview_end`. A preview costs lab hours until it ends.
-8. `lab_push` stores the lab as a draft, which only the organisation's owners see. Then `lab_open` shows it to the author in Studio. This is where a lab normally ends: the author reviews the draft and publishes it.
+7. `preview_open` if the author wants to try it, then `preview_end`. A preview uses lab time until it ends.
+8. `lab_push` stores the lab as a draft, which only the organisation's owners and teachers see. Then `lab_open` shows it to the author in Studio. This is where a lab normally ends: the author reviews the draft and publishes it.
 9. Publish only when the author asks. `lab_publish` asks them to approve, says that every member of the organisation will see the lab, and offers to mark it for specific people (marking changes nobody's access). If it answers `not done`, show them the command it returns.
 
 ## Questions about the organisation
@@ -44,6 +44,9 @@ The grammar, every key, every limit and every refusal are in the `lab_reference`
 - Use an init script (`scripts/init_<nn>_<name>.sh`, `# machine:` header) for per-session state: a seeded file, a running process, a broken config. Start long-running processes with `systemd-run`. Only build a custom image when an init script cannot do it.
 - Name only images that `image_list` returns. Never invent one.
 - One machine with 1 CPU unless the lesson is about the network between machines.
+- A lesson or playground of one machine is saved between sessions, an exam never. A lab with more machines is saved only when its front matter says `save: true`, and then only the first machine in `machines` that is not hidden is kept. Put the machine the student works on first. Treat the others as fixtures, and if a step changes one of them, say in the lab that the change is not kept.
+- Add `save: true` only when the first machine keeps nothing that names another machine. Every other machine is new at each start: new SSH host keys, none of the earlier changes. Leave it out for a cluster, for a lab whose machines log in to each other over SSH, and when one machine's init script needs something another machine's init script provides.
+- Coming back to a saved lab is a reboot from its disk, and init scripts do not run again. A process an init script started, a container without a restart policy and anything under `/run` or `/tmp` are gone. If the lab needs one at every start, start it from an enabled systemd unit, or say `save: false`. The machine also comes back with a new address: a lab whose software stores its own address (a k3s server, which then restarts in a loop) needs declared addresses (`network.subnet`, `address`) or `save: false`.
 
 ## House style
 

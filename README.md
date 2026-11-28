@@ -9,7 +9,7 @@ A lab ends as a draft you review in Studio. Publishing needs your approval and t
 
 ## Before you start
 
-1. Install `tqctl` v0.7.0 or newer ([other ways](https://docs.tqdm.sh/installation/)):
+1. Install `tqctl` v0.10.0 or newer ([other ways](https://docs.tqdm.sh/installation/)):
 
    ```sh
    # download the installer, review it, then run it
@@ -18,7 +18,7 @@ A lab ends as a draft you review in Studio. Publishing needs your approval and t
    ```
 
 2. Sign in: `tqctl auth login`, then `tqctl auth whoami`.
-3. Previews and pushes need an organisation the platform has granted publishing. Validation works for everyone.
+3. Previews and pushes need an organisation that may publish labs, as an owner or a teacher. Every organisation may unless the platform turned it off. Validation works for everyone.
 
 ## Claude Code
 
