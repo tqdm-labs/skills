@@ -12,7 +12,7 @@ network:
 
 machines:
   - name: box
-    image: base:latest
+    image: base:6.1.167
     resources: {cpus: 1, mem: 512MiB}
 
 tasks:
